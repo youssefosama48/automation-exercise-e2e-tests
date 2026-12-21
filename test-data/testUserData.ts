@@ -1,10 +1,13 @@
 export type TestUser = {
+  name: string;
+  email: string;
   password: string;
   day: string;
   month: string;
   year: string;
   firstName: string;
   lastName: string;
+  company: string;
   address: string;
   country: string;
   state: string;
@@ -13,17 +16,30 @@ export type TestUser = {
   mobileNumber: string;
 };
 
-export const testUser: TestUser = {
-  password: "Test@12345",
-  day: "01",
-  month: "03",
-  year: "2026",
-  firstName: "Test",
-  lastName: "Shopper",
-  address: "Test Address",
-  country: "India",
-  state: "Test State",
-  city: "Test City",
-  zipcode: "12345",
-  mobileNumber: "1234567890",
-};
+// Generate a unique email for every test user.
+export function generateUniqueEmail(): string {
+  return `shopper_${Date.now()}_${Math.random()
+    .toString(36)
+    .slice(2, 8)}@example.com`;
+}
+
+// Create a new test user with unique registration data.
+export function createTestUser(): TestUser {
+  return {
+    name: "Test",
+    email: generateUniqueEmail(),
+    password: "Test@12345",
+    day: "1",
+    month: "August",
+    year: "2019",
+    firstName: "Test",
+    lastName: "Shopper",
+    company: "company",
+    address: "Test Address",
+    country: "India",
+    state: "Test State",
+    city: "Test City",
+    zipcode: "12345",
+    mobileNumber: "1234567890",
+  };
+}
