@@ -1,5 +1,8 @@
 export type TestUser = {
   password: string;
+  day: string;
+  month: string;
+  year: string;
   firstName: string;
   lastName: string;
   address: string;
@@ -12,6 +15,9 @@ export type TestUser = {
 
 export const testUser: TestUser = {
   password: "Test@12345",
+  day: "01",
+  month: "03",
+  year: "2026",
   firstName: "Test",
   lastName: "Shopper",
   address: "Test Address",
