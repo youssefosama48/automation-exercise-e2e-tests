@@ -1,0 +1,38 @@
+import { test as base, expect } from "@playwright/test";
+import { HomePage } from "../pages/HomePage";
+import { LoginSignupPage } from "../pages/LoginSignupPage";
+import { SignupInfoPage } from "../pages/SignupInfoPage";
+import { AccountCreatedPage } from "../pages/AccountCreatedPage";
+import { AccountDeletedPage } from "../pages/AccountDeletedPage";
+
+type myFixtures = {
+  homePage: HomePage;
+  loginSignupPage: LoginSignupPage;
+  signupInfoPage: SignupInfoPage;
+  accountCreatedPage: AccountCreatedPage;
+  accountDeletedPage: AccountDeletedPage;
+};
+
+export const test = base.extend<myFixtures>({
+  homePage: async ({ page }, use) => {
+    await use(new HomePage(page));
+  },
+
+  loginSignupPage: async ({ page }, use) => {
+    await use(new LoginSignupPage(page));
+  },
+
+  signupInfoPage: async ({ page }, use) => {
+    await use(new SignupInfoPage(page));
+  },
+
+  accountCreatedPage: async ({ page }, use) => {
+    await use(new AccountCreatedPage(page));
+  },
+
+  accountDeletedPage: async ({ page }, use) => {
+    await use(new AccountDeletedPage(page));
+  },
+});
+
+export { expect };
