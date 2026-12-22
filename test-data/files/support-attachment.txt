@@ -1,2 +1,0 @@
-E2E-802 support attachment fixture.
-This file contains fictional training data only.

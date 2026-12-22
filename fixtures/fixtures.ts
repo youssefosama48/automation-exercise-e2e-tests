@@ -4,7 +4,6 @@ import { LoginSignupPage } from "../pages/LoginSignupPage";
 import { SignupInfoPage } from "../pages/SignupInfoPage";
 import { AccountCreatedPage } from "../pages/AccountCreatedPage";
 import { AccountDeletedPage } from "../pages/AccountDeletedPage";
-import { ContactUsPage } from "../pages/ContactUsPage";
 
 type myFixtures = {
   homePage: HomePage;
@@ -12,7 +11,6 @@ type myFixtures = {
   signupInfoPage: SignupInfoPage;
   accountCreatedPage: AccountCreatedPage;
   accountDeletedPage: AccountDeletedPage;
-  contactUsPage: ContactUsPage;
 };
 
 export const test = base.extend<myFixtures>({
@@ -34,10 +32,6 @@ export const test = base.extend<myFixtures>({
 
   accountDeletedPage: async ({ page }, use) => {
     await use(new AccountDeletedPage(page));
-  },
-
-  contactUsPage: async ({ page }, use) => {
-    await use(new ContactUsPage(page));
   },
 });
 
