@@ -17,3 +17,16 @@ Submits the form on `/contact_us` with dummy data and the checked-in file `test-
 ```bash
 npx playwright test tests/e2e/support-attachment.spec.ts
 ```
+
+## E2E-803 - Invoice download
+
+A setup project registers a disposable user and saves `storageState` to `playwright/.auth/user.json` (ignored by Git). The test buys one product with a dummy card, downloads the invoice and checks that the file exists, is not empty and has a plausible name. A cleanup project then deletes the user. It runs against the real site with no mocks.
+
+```bash
+npx playwright test tests/e2e/checkout-invoice.spec.ts
+npx playwright show-report
+```
+
+Failure artifacts (trace and screenshot) are saved in `test-results/`.
+
+Known limitations: the test depends on the public site, on product ID 2 costing Rs. 400, and may be affected by ads. Invoice content is not verified.
