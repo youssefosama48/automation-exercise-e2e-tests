@@ -7,6 +7,7 @@ import { AccountDeletedPage } from "../pages/AccountDeletedPage";
 import { ContactUsPage } from "../pages/ContactUsPage";
 import { ProductsPage } from "../pages/ProductsPage";
 import { CartPage } from "../pages/CartPage";
+import { CheckoutPage } from "../pages/CheckoutPage";
 
 type myFixtures = {
   homePage: HomePage;
@@ -17,6 +18,7 @@ type myFixtures = {
   contactUsPage: ContactUsPage;
   productsPage: ProductsPage;
   cartPage: CartPage;
+  checkoutPage: CheckoutPage;
 };
 
 export const test = base.extend<myFixtures>({
@@ -50,6 +52,10 @@ export const test = base.extend<myFixtures>({
 
   cartPage: async ({ page }, use) => {
     await use(new CartPage(page));
+  },
+
+  checkoutPage: async ({ page }, use) => {
+    await use(new CheckoutPage(page));
   },
 });
 
