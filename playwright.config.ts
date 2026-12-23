@@ -4,8 +4,7 @@ import { authFile } from "./utils/authPaths";
 export default defineConfig({
   testDir: "./tests",
 
-  fullyParallel: true,
-
+  fullyParallel: false,
   reporter: "html",
 
   use: {
