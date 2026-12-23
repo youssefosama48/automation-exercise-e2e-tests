@@ -6,22 +6,26 @@ export class LoginSignupPage extends BasePage {
   public readonly url = "/login";
 
   // Locators
-  public readonly signupHeading: Locator;
-  public readonly signupName: Locator;
-  public readonly signupEmail: Locator;
-  public readonly signupButton: Locator;
-
-  constructor(page: Page) {
-    super(page);
-
-    this.signupHeading = this.page.getByText("New User Signup!", {
+  public readonly signupHeading: Locator = this.page.getByText(
+    "New User Signup!",
+    {
       exact: true,
-    });
-    this.signupName = this.page.locator('[data-qa="signup-name"]');
-    this.signupEmail = this.page.locator('[data-qa="signup-email"]');
-    this.signupButton = this.page.locator('[data-qa="signup-button"]');
-  }
+    },
+  );
 
+  public readonly signupName: Locator = this.page.locator(
+    '[data-qa="signup-name"]',
+  );
+
+  public readonly signupEmail: Locator = this.page.locator(
+    '[data-qa="signup-email"]',
+  );
+
+  public readonly signupButton: Locator = this.page.locator(
+    '[data-qa="signup-button"]',
+  );
+
+  // Actions
   async fillSignupName(name: string): Promise<void> {
     await this.signupName.fill(name);
   }
