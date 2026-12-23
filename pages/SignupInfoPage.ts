@@ -7,55 +7,72 @@ export class SignupInfoPage extends BasePage {
   public readonly url = "/signup";
 
   // Locators
-  public readonly accountInfoHeading: Locator;
-  public readonly titleMr: Locator;
-  public readonly titleMrs: Locator;
-  public readonly passwordInput: Locator;
-  public readonly daysDropdown: Locator;
-  public readonly monthsDropdown: Locator;
-  public readonly yearsDropdown: Locator;
-  public readonly newsletterCheckbox: Locator;
-  public readonly specialOffersCheckbox: Locator;
-  public readonly addressInfoHeading: Locator;
-  public readonly firstNameInput: Locator;
-  public readonly lastNameInput: Locator;
-  public readonly companyInput: Locator;
-  public readonly addressInput: Locator;
-  public readonly countryDropdown: Locator;
-  public readonly stateInput: Locator;
-  public readonly cityInput: Locator;
-  public readonly zipcodeInput: Locator;
-  public readonly mobileNumberInput: Locator;
-  public readonly createAccountButton: Locator;
+  public readonly accountInfoHeading: Locator = this.page.getByText(
+    "Enter Account Information",
+  );
 
-  constructor(page: Page) {
-    super(page);
+  public readonly titleMr: Locator = this.page.locator('[value="Mr"]');
 
-    this.accountInfoHeading = this.page.getByText("Enter Account Information");
-    this.titleMr = this.page.locator('[value="Mr"]');
-    this.titleMrs = this.page.locator('[value="Mrs"]');
-    this.passwordInput = this.page.locator('[data-qa="password"]');
-    this.daysDropdown = this.page.locator('[data-qa="days"]');
-    this.monthsDropdown = this.page.locator('[data-qa="months"]');
-    this.yearsDropdown = this.page.locator('[data-qa="years"]');
-    this.newsletterCheckbox = this.page.getByLabel(
-      "Sign up for our newsletter!",
-    );
-    this.specialOffersCheckbox = this.page.getByLabel(
-      "Receive special offers from our partners!",
-    );
-    this.addressInfoHeading = this.page.getByText("Address Information");
-    this.firstNameInput = this.page.locator('[data-qa="first_name"]');
-    this.lastNameInput = this.page.locator('[data-qa="last_name"]');
-    this.companyInput = this.page.locator('[data-qa="company"]');
-    this.addressInput = this.page.locator('[id="address1"]');
-    this.countryDropdown = this.page.locator('[data-qa="country"]');
-    this.stateInput = this.page.locator('[data-qa="state"]');
-    this.cityInput = this.page.locator('[data-qa="city"]');
-    this.zipcodeInput = this.page.locator('[data-qa="zipcode"]');
-    this.mobileNumberInput = this.page.locator('[data-qa="mobile_number"]');
-    this.createAccountButton = this.page.locator('[data-qa="create-account"]');
-  }
+  public readonly titleMrs: Locator = this.page.locator('[value="Mrs"]');
+
+  public readonly passwordInput: Locator = this.page.locator(
+    '[data-qa="password"]',
+  );
+
+  public readonly daysDropdown: Locator = this.page.locator('[data-qa="days"]');
+
+  public readonly monthsDropdown: Locator =
+    this.page.locator('[data-qa="months"]');
+
+  public readonly yearsDropdown: Locator =
+    this.page.locator('[data-qa="years"]');
+
+  public readonly newsletterCheckbox: Locator = this.page.getByLabel(
+    "Sign up for our newsletter!",
+  );
+
+  public readonly specialOffersCheckbox: Locator = this.page.getByLabel(
+    "Receive special offers from our partners!",
+  );
+
+  public readonly addressInfoHeading: Locator = this.page.getByText(
+    "Address Information",
+  );
+
+  public readonly firstNameInput: Locator = this.page.locator(
+    '[data-qa="first_name"]',
+  );
+
+  public readonly lastNameInput: Locator = this.page.locator(
+    '[data-qa="last_name"]',
+  );
+
+  public readonly companyInput: Locator = this.page.locator(
+    '[data-qa="company"]',
+  );
+
+  public readonly addressInput: Locator = this.page.locator('[id="address1"]');
+
+  public readonly countryDropdown: Locator = this.page.locator(
+    '[data-qa="country"]',
+  );
+
+  public readonly stateInput: Locator = this.page.locator('[data-qa="state"]');
+
+  public readonly cityInput: Locator = this.page.locator('[data-qa="city"]');
+
+  public readonly zipcodeInput: Locator = this.page.locator(
+    '[data-qa="zipcode"]',
+  );
+
+  public readonly mobileNumberInput: Locator = this.page.locator(
+    '[data-qa="mobile_number"]',
+  );
+  public readonly createAccountButton: Locator = this.page.locator(
+    '[data-qa="create-account"]',
+  );
+
+ 
 
   // Actions
   async checkTitleRadioButton() {

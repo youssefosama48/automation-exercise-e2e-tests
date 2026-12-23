@@ -6,18 +6,13 @@ export class AccountDeletedPage extends BasePage {
   public readonly url: string = "/delete_account";
 
   //Locators
-  public readonly accountDeletedMessage: Locator;
-  public readonly continueButton: Locator;
+  public readonly accountDeletedMessage: Locator = this.page.locator(
+    '[data-qa="account-deleted"]',
+  );
 
-  // Page Constructor
-  constructor(page: Page) {
-    super(page);
-
-    this.accountDeletedMessage = this.page.locator(
-      '[data-qa="account-deleted"]',
-    );
-    this.continueButton = this.page.getByRole("button", { name: "Continue" });
-  }
+  public readonly continueButton: Locator = this.page.getByRole("button", {
+    name: "Continue",
+  });
 
   // Actions
   async getAccountDeletedMessage(): Promise<string | null> {

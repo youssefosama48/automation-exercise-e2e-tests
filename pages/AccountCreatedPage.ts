@@ -6,18 +6,13 @@ export class AccountCreatedPage extends BasePage {
   public readonly url: string = "/account_created";
 
   //Locators
-  public readonly accountCreatedMessage: Locator;
-  public readonly continueButton: Locator;
+  public readonly accountCreatedMessage: Locator = this.page.locator(
+    '[data-qa="account-created"]',
+  );
 
-  // Page Constructor
-  constructor(page: Page) {
-    super(page);
-
-    this.accountCreatedMessage = this.page.locator(
-      '[data-qa="account-created"]',
-    );
-    this.continueButton = this.page.locator('[data-qa="continue-button"]');
-  }
+  public readonly continueButton: Locator = this.page.locator(
+    '[data-qa="continue-button"]',
+  );
 
   // Page Actions
   async getAccountCreatedMessage(): Promise<string | null> {

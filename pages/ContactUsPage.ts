@@ -17,10 +17,8 @@ export class ContactUsPage extends BasePage {
   public readonly submitButton = this.page.locator('[data-qa="submit-button"]');
   public readonly successMessage = this.page.locator(".status.alert-success");
 
-  constructor(page: Page) {
-    super(page);
-  }
 
+  // Actions
   async openContactUsPage(): Promise<void> {
     await this.page.goto(this.url);
   }

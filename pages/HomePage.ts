@@ -6,20 +6,15 @@ export class HomePage extends BasePage {
   public readonly url: string = "/";
 
   // Locators
-  public readonly signUpLoginLink: Locator;
-  public readonly deleteAccountLink: Locator;
+  public readonly signUpLoginLink: Locator = this.page.getByRole("link", {
+    name: "Signup / Login",
+  });
 
-  constructor(page: Page) {
-    super(page);
+  public readonly deleteAccountLink: Locator = this.page.getByRole("link", {
+    name: "Delete Account",
+  });
 
-    this.signUpLoginLink = this.page.getByRole("link", {
-      name: "Signup / Login",
-    });
-    this.deleteAccountLink = this.page.getByRole("link", {
-      name: "Delete Account",
-    });
-  }
-
+  // Actions
   async openHomePage(): Promise<void> {
     await this.page.goto(this.url);
   }

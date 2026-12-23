@@ -4,20 +4,15 @@ import { BasePage } from "./BasePage";
 export class ProductsPage extends BasePage {
   public readonly url: string = "/products";
 
-  public readonly addedModal: Locator;
-  public readonly viewCartLink: Locator;
+  public readonly addedModal: Locator = this.page
+    .locator(".modal-content")
+    .filter({ hasText: "Your product has been added to cart." });
 
-  constructor(page: Page) {
-    super(page);
+  public readonly viewCartLink: Locator = this.addedModal.getByRole("link", {
+    name: "View Cart",
+  });
 
-    this.addedModal = this.page
-      .locator(".modal-content")
-      .filter({ hasText: "Your product has been added to cart." });
-    this.viewCartLink = this.addedModal.getByRole("link", {
-      name: "View Cart",
-    });
-  }
-
+  // Actions
   productCard(productId: string): Locator {
     return this.page.locator(".product-image-wrapper").filter({
       has: this.page.locator(`.productinfo a[data-product-id="${productId}"]`),
