@@ -18,12 +18,23 @@ export class ProductsPage extends BasePage {
     });
   }
 
+  productCard(productId: string): Locator {
+    return this.page.locator(".product-image-wrapper").filter({
+      has: this.page.locator(`.productinfo a[data-product-id="${productId}"]`),
+    });
+  }
+
   async openProductsPage(): Promise<void> {
     await this.page.goto(this.url);
   }
 
   async addProductToCart(productId: string): Promise<void> {
-    await this.page.locator(`a[data-product-id="${productId}"]`).click();
+    const card = this.productCard(productId);
+
+    await card.hover();
+    await card
+      .locator(`.product-overlay a[data-product-id="${productId}"]`)
+      .click();
   }
 
   async viewCart(): Promise<void> {
