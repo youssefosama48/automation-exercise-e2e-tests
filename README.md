@@ -30,3 +30,5 @@ npx playwright show-report
 Failure artifacts (trace and screenshot) are saved in `test-results/`.
 
 Known limitations: the test depends on the public site, on product ID 2 costing Rs. 400, and may be affected by ads. Invoice content is not verified.
+
+Third-party requests are blocked to stop ads from interrupting the run. The site's own responses are not mocked.

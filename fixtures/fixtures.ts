@@ -1,4 +1,5 @@
 import { test as base, expect } from "@playwright/test";
+import { blockThirdParty } from "../utils/blockThirdParty";
 import { HomePage } from "../pages/HomePage";
 import { LoginSignupPage } from "../pages/LoginSignupPage";
 import { SignupInfoPage } from "../pages/SignupInfoPage";
@@ -26,6 +27,10 @@ type myFixtures = {
 };
 
 export const test = base.extend<myFixtures>({
+  context: async ({ context }, use) => {
+    await blockThirdParty(context);
+    await use(context);
+  },
   homePage: async ({ page }, use) => {
     await use(new HomePage(page));
   },
