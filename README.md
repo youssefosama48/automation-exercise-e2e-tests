@@ -31,4 +31,19 @@ Failure artifacts (trace and screenshot) are saved in `test-results/`.
 
 Known limitations: the test depends on the public site, on product ID 2 costing Rs. 400, and may be affected by ads. Invoice content is not verified.
 
-Third-party requests are blocked to stop ads from interrupting the run. The site's own responses are not mocked.
+## E2E-804 - API-backed catalog validation
+
+Calls `GET /api/productsList`, checks the response status and product fields, then compares the price of product ID 2 with its card on `/products`. The ID and name must match before the price is compared.
+
+```bash
+npx playwright test tests/api/products-api.spec.ts
+```
+
+### Real vs mocked dependencies
+
+- Real: the products API and the products page.
+- Mocked: none. The goal is to check that the live API and UI agree, which a mock cannot prove.
+- Blocked: third-party browser requests, to stop ads.
+- When to mock: to force states that are hard to produce on the real site, such as errors or an empty list.
+
+Known limitation: the test depends on the public site and on product ID 2 staying in the catalog.
